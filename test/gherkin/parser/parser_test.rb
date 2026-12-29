@@ -12,16 +12,16 @@ module GherkinRuby
         feature = parse(
           "Feature: my feature"
         )
-        feature.must_be_kind_of AST::Feature
-        feature.name.must_equal "my feature"
+        _(feature).must_be_kind_of AST::Feature
+        _(feature.name).must_equal "my feature"
       end
 
       it 'parses feature header with description' do
         feature = parse(
           "Feature: my feature\n    In order to do something\n   As a user\n"
         )
-        feature.must_be_kind_of AST::Feature
-        feature.name.must_equal "my feature"
+        _(feature).must_be_kind_of AST::Feature
+        _(feature.name).must_equal "my feature"
       end
 
       it 'parses feature with tags' do
@@ -29,17 +29,17 @@ module GherkinRuby
 @wip @with-dash
 Feature: Do something
 """)
-        feature.name.must_equal "Do something"
-        feature.tags.first.name.must_equal "wip"
-        feature.tags.last.name.must_equal "with-dash"
+        _(feature.name).must_equal "Do something"
+        _(feature.tags.first.name).must_equal "wip"
+        _(feature.tags.last.name).must_equal "with-dash"
       end
 
       it 'parses feature with tagsi event without newline at start' do
         feature = parse(
           "@wip\nFeature: Do something"
         )
-        feature.name.must_equal "Do something"
-        feature.tags.first.name.must_equal "wip"
+        _(feature.name).must_equal "Do something"
+        _(feature.tags.first.name).must_equal "wip"
       end
 
       it 'parses feature with background' do
@@ -50,17 +50,17 @@ Feature: Do something
     Given blah foo bar
     Then something else
 """)
-        feature.name.must_equal "Do something"
-        feature.background.must_be_kind_of AST::Background
+        _(feature.name).must_equal "Do something"
+        _(feature.background).must_be_kind_of AST::Background
         steps = feature.background.steps
 
         given_step = steps.first
         then_step  = steps.last
 
-        given_step.keyword.must_equal "Given"
-        given_step.name.must_equal "blah foo bar"
-        then_step.keyword.must_equal "Then"
-        then_step.name.must_equal "something else"
+        _(given_step.keyword).must_equal "Given"
+        _(given_step.name).must_equal "blah foo bar"
+        _(then_step.keyword).must_equal "Then"
+        _(then_step.name).must_equal "something else"
       end
 
       it 'parses feature with scenarios' do
@@ -80,13 +80,13 @@ Feature: Do something
         first_scenario = scenarios.first
         last_scenario  = scenarios.last
 
-        first_scenario.name.must_equal "Foo bar baz"
-        first_scenario.steps.first.name.must_equal "blah foo bar"
-        first_scenario.steps.last.name.must_equal "something else"
+        _(first_scenario.name).must_equal "Foo bar baz"
+        _(first_scenario.steps.first.name).must_equal "blah foo bar"
+        _(first_scenario.steps.last.name).must_equal "something else"
 
-        last_scenario.name.must_equal "Foo bar baz blah"
-        last_scenario.steps.first.name.must_equal "blah foo bar"
-        last_scenario.steps.last.name.must_equal "something else"
+        _(last_scenario.name).must_equal "Foo bar baz blah"
+        _(last_scenario.steps.first.name).must_equal "blah foo bar"
+        _(last_scenario.steps.last.name).must_equal "something else"
       end
 
       it 'parses feature with no ending newline' do
@@ -97,13 +97,13 @@ Feature: Do something
     Given blah foo bar
     Then something else))
         scenarios = feature.scenarios
-        scenarios.size.must_equal 1
+        _(scenarios.size).must_equal 1
 
         first_scenario = scenarios.first
 
-        first_scenario.name.must_equal "Foo bar baz"
-        first_scenario.steps.first.name.must_equal "blah foo bar"
-        first_scenario.steps.last.name.must_equal "something else"
+        _(first_scenario.name).must_equal "Foo bar baz"
+        _(first_scenario.steps.first.name).must_equal "blah foo bar"
+        _(first_scenario.steps.last.name).must_equal "something else"
       end
 
       it 'parses feature with scenarios with tags' do
@@ -123,9 +123,9 @@ Feature: Do something
 
         last_scenario  = scenarios.last
 
-        last_scenario.tags[0].name.must_equal "javascript"
-        last_scenario.tags[1].name.must_equal "wip"
-        last_scenario.tags[2].name.must_equal "with-vcr"
+        _(last_scenario.tags[0].name).must_equal "javascript"
+        _(last_scenario.tags[1].name).must_equal "wip"
+        _(last_scenario.tags[2].name).must_equal "with-vcr"
       end
     end
   end

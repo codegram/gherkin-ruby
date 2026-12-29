@@ -22,20 +22,20 @@ module GherkinRuby
         my_node = MyNode.new('My Node', ['foo', 'bar', 'baz'])
         visitor = MyVisitor.new
 
-        my_node.accept(visitor).must_equal ['foo', 'bar', 'baz']
+        _(my_node.accept(visitor)).must_equal ['foo', 'bar', 'baz']
       end
     end
 
     [Feature, Scenario, Tag].each do |node|
       describe node do
         it 'is a Node' do
-          node.ancestors.must_include Node
+          _(node.ancestors).must_include Node
         end
 
         it 'has a line' do
           instance = node.new("Name")
-          instance.name.must_equal 'Name'
-          instance.must_respond_to :line
+          _(instance.name).must_equal 'Name'
+          _(instance).must_respond_to :line
         end
       end
     end
@@ -47,9 +47,9 @@ module GherkinRuby
         elements = ['+foo', '+bar']
 
         instance = Feature.new("My feature", elements, tags, background )
-        instance.tags.each.to_a.must_equal ['-foo', '-bar']
-        instance.background.each.to_a.must_equal ['foo', 'bar']
-        instance.each.to_a.must_equal ['+foo', '+bar']
+        _(instance.tags.each.to_a).must_equal ['-foo', '-bar']
+        _(instance.background.each.to_a).must_equal ['foo', 'bar']
+        _(instance.each.to_a).must_equal ['+foo', '+bar']
       end
     end
 
@@ -63,14 +63,14 @@ module GherkinRuby
 
       it 'is Enumerable' do
         instance = Scenario.new("Name", @steps)
-        instance.each.to_a.must_equal @steps
+        _(instance.each.to_a).must_equal @steps
       end
 
       it 'has tags' do
         tags  = ['javascript', 'wip']
 
         instance = Scenario.new("Name", @steps, tags)
-        instance.tags.must_equal tags
+        _(instance.tags).must_equal tags
       end
     end
 
@@ -83,41 +83,41 @@ module GherkinRuby
       end
 
       it 'is a Node' do
-        Background.ancestors.must_include Node
+        _(Background.ancestors).must_include Node
       end
 
       it 'is Enumerable' do
         instance = Background.new(@steps)
-        instance.each.to_a.must_equal @steps
+        _(instance.each.to_a).must_equal @steps
       end
 
       describe 'when there are background steps' do
         it 'records line' do
           instance = Background.new(@steps)
           instance.pos("file", 3)
-          instance.line.must_equal 3
+          _(instance.line).must_equal 3
         end
       end
 
       describe 'otherwise' do
         it 'does not' do
           instance = Background.new([])
-          instance.line.must_equal nil
+          _(instance.line).must_be_nil
         end
       end
     end
 
     describe Step do
       it 'is a Node' do
-        Step.ancestors.must_include Node
+        _(Step.ancestors).must_include Node
       end
 
       it 'has a line' do
         instance = Step.new("Name", 'Given')
         instance.pos("file", 2)
-        instance.name.must_equal 'Name'
-        instance.keyword.must_equal 'Given'
-        instance.line.must_equal 2
+        _(instance.name).must_equal 'Name'
+        _(instance.keyword).must_equal 'Given'
+        _(instance.line).must_equal 2
       end
     end
   end

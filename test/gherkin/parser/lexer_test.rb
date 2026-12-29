@@ -7,19 +7,19 @@ module GherkinRuby
     end
 
     it 'ignores commments' do
-      @lexer.tokenize("# this is a comment").must_equal []
+      _(@lexer.tokenize("# this is a comment")).must_equal []
     end
 
     it 'parses newlines' do
-      @lexer.tokenize("\n\n").must_equal [[:NEWLINE, "\n"], [:NEWLINE, "\n"]]
+      _(@lexer.tokenize("\n\n")).must_equal [[:NEWLINE, "\n"], [:NEWLINE, "\n"]]
     end
 
     it 'parses text and strips it' do
-      @lexer.tokenize("  Arbitrary text ").must_equal [[:TEXT, "Arbitrary text"]]
+      _(@lexer.tokenize("  Arbitrary text ")).must_equal [[:TEXT, "Arbitrary text"]]
     end
 
     it 'parses tags' do
-      @lexer.tokenize("@javascript @wip").must_equal [
+      _(@lexer.tokenize("@javascript @wip")).must_equal [
         [:TAG, "javascript"],
         [:TAG, "wip"],
       ]
@@ -29,7 +29,7 @@ module GherkinRuby
       %w(Feature: Background: Scenario:).each do |keyword|
         it "parses #{keyword}:" do
           name = keyword[0..-2]
-          @lexer.tokenize(keyword).must_equal [[name.upcase.to_sym, name]]
+          _(@lexer.tokenize(keyword)).must_equal [[name.upcase.to_sym, name]]
         end
       end
     end
@@ -37,7 +37,7 @@ module GherkinRuby
     describe 'Step keywords' do
       %w(Given When Then And But).each do |keyword|
         it "parses #{keyword}" do
-          @lexer.tokenize(keyword).must_equal [[keyword.upcase.to_sym, keyword]]
+          _(@lexer.tokenize(keyword)).must_equal [[keyword.upcase.to_sym, keyword]]
         end
       end
     end
