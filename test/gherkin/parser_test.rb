@@ -30,48 +30,48 @@ module GherkinRuby
     end
 
     it 'generates a nice tree' do
-      @result.must_be_kind_of AST::Feature
-      @result.line.must_equal 1
-      @result.description.must_equal [
+      _(@result).must_be_kind_of AST::Feature
+      _(@result.line).must_equal 1
+      _(@result.description).must_equal [
         "In order to do something",
         "As a developer",
         "I want to be happy"]
 
       background = @result.background
-      background.must_be_kind_of AST::Background
-      background.line.must_equal 8
-      background.steps.first.keyword.must_equal 'Given'
-      background.steps.first.name.must_equal 'something happens before anything else happens'
-      background.steps.first.line.must_equal 9
-      background.steps.last.keyword.must_equal 'And'
-      background.steps.last.name.must_equal 'more things happens before anything else happens'
-      background.steps.last.line.must_equal 10
+      _(background).must_be_kind_of AST::Background
+      _(background.line).must_equal 8
+      _(background.steps.first.keyword).must_equal 'Given'
+      _(background.steps.first.name).must_equal 'something happens before anything else happens'
+      _(background.steps.first.line).must_equal 9
+      _(background.steps.last.keyword).must_equal 'And'
+      _(background.steps.last.name).must_equal 'more things happens before anything else happens'
+      _(background.steps.last.line).must_equal 10
 
       first_scenario = @result.scenarios.first
-      first_scenario.must_be_kind_of AST::Scenario
-      first_scenario.line.must_equal 13
-      first_scenario.name.must_equal 'something happens'
-      first_scenario.steps.first.keyword.must_equal 'Given'
-      first_scenario.steps.first.name.must_equal 'something happens'
-      first_scenario.steps.first.line.must_equal 14
-      first_scenario.steps.last.keyword.must_equal 'Then'
-      first_scenario.steps.last.name.must_equal 'something cooler happens'
-      first_scenario.steps.last.line.must_equal 15
+      _(first_scenario).must_be_kind_of AST::Scenario
+      _(first_scenario.line).must_equal 13
+      _(first_scenario.name).must_equal 'something happens'
+      _(first_scenario.steps.first.keyword).must_equal 'Given'
+      _(first_scenario.steps.first.name).must_equal 'something happens'
+      _(first_scenario.steps.first.line).must_equal 14
+      _(first_scenario.steps.last.keyword).must_equal 'Then'
+      _(first_scenario.steps.last.name).must_equal 'something cooler happens'
+      _(first_scenario.steps.last.line).must_equal 15
 
       last_scenario = @result.scenarios.last
-      last_scenario.must_be_kind_of AST::Scenario
-      last_scenario.line.must_equal 18
-      last_scenario.name.must_equal 'something else happens'
+      _(last_scenario).must_be_kind_of AST::Scenario
+      _(last_scenario.line).must_equal 18
+      _(last_scenario.name).must_equal 'something else happens'
 
-      last_scenario.tags.first.name.must_equal 'javascript'
-      last_scenario.tags.last.name.must_equal 'wip'
+      _(last_scenario.tags.first.name).must_equal 'javascript'
+      _(last_scenario.tags.last.name).must_equal 'wip'
 
-      last_scenario.steps.first.keyword.must_equal 'Given'
-      last_scenario.steps.first.name.must_equal 'foo'
-      last_scenario.steps.first.line.must_equal 19
-      last_scenario.steps.last.keyword.must_equal 'Then'
-      last_scenario.steps.last.name.must_equal 'bar'
-      last_scenario.steps.last.line.must_equal 20
+      _(last_scenario.steps.first.keyword).must_equal 'Given'
+      _(last_scenario.steps.first.name).must_equal 'foo'
+      _(last_scenario.steps.first.line).must_equal 19
+      _(last_scenario.steps.last.keyword).must_equal 'Then'
+      _(last_scenario.steps.last.name).must_equal 'bar'
+      _(last_scenario.steps.last.line).must_equal 20
     end
   end
 end

@@ -13,7 +13,8 @@ Gem::Specification.new do |s|
 
   s.rubyforge_project = "gherkin-ruby"
 
-  s.add_development_dependency 'minitest'
+  s.add_development_dependency 'minitest', '~> 6.1'
+  s.add_development_dependency 'ostruct'
   s.add_development_dependency 'rexical'
 
   s.files         = `git ls-files`.split("\n")
